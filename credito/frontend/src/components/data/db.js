@@ -1,8 +1,7 @@
-module.exports =
-[
+const db = [
     {
         id: 1,
-        name: "TEKNARIA SERVICIOS SA" ,
+        name: "TEKNARIA SERVICIOS SA",
         cuit: 30709384445,
         CreditoAsignado: 500000,
         SaldoEnCuenta: 138543,
@@ -11,3 +10,5 @@ module.exports =
         SaldoNoVencido: 68543,
     }
 ]
+
+export default db

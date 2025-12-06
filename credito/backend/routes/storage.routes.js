@@ -1,6 +1,6 @@
 import express from "express";
 import { uploadFile } from "../controllers/storage.controller.js";
-import { authenticateToken } from "../middlewares/auth.middleware.js";
+import authenticateToken  from "../middlewares/firebaseAuth.js";
 
 const router = express.Router();
 

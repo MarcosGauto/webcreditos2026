@@ -12,7 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { FileUpload } from "@/components/file-upload"
+import FileUpload from "@/components/file-upload";
 import { cn } from "@/lib/utils"
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
@@ -23,6 +23,7 @@ import { useWatch } from "react-hook-form"
 // ----------------- SCHEMA -----------------
 const formSchema = z.object({
     razonSocial: z.string().optional(),
+    cuit: z.string().optional(),
     ingresos: z.string().optional(),
     iva: z.array(
         z.object({
@@ -41,7 +42,7 @@ const formSchema = z.object({
     ).min(1, "Debe ingresar al menos una declaración de IIBB"),
 })
 
-export function FisicaForm({ cuit }) {
+export function FisicaForm({ cuit, razonSocial }) {
     const [loading, setLoading] = useState(false)
     const router = useRouter()
 
@@ -49,11 +50,14 @@ export function FisicaForm({ cuit }) {
     const form = useForm({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            razonSocial: "",
+            razonSocial: razonSocial || "",
             ingresos: "",
             iva: [{ fecha: new Date(), debitoFiscal: "", creditoFiscal: "" }],
             iibb: [{ fecha: new Date(), impuestoDeterminado: "", alicuota: "", baseImponible: "" }],
+            cuit: cuit || "",
+
         },
+
     })
 
     const { control, handleSubmit, setValue } = form
@@ -483,6 +487,7 @@ export function FisicaForm({ cuit }) {
                         {loading ? "Procesando..." : "Continuar"}
                     </Button>
                 </div>
+
             </form>
         </Form>
     )

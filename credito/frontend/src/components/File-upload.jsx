@@ -1,39 +1,31 @@
-"use client"
+"use client";
+import { useState } from "react";
 
-import { useRef, useState } from "react"
+export default function FileUpload({ label = "Subir PDF", onFileSelect }) {
+  const [fileName, setFileName] = useState("");
 
-export function FileUpload({ label = "Subir archivo PDF", onFileSelect }) {
-    const inputRef = useRef(null)
-    const [fileName, setFileName] = useState("")
+  const handleChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
 
-    const handleFileChange = (e) => {
-        const file = e.target.files?.[0]
-        if (file) {
-            setFileName(file.name)
-            onFileSelect(file) // 👉 se lo pasamos al padre (FisicaForm)
-        }
-    }
+    setFileName(file.name);
+    onFileSelect(file);
+  };
 
-    return (
-        <div className="flex flex-col gap-2">
-            <label className="font-medium">{label}</label>
-            <div className="flex items-center gap-4">
-                <input
-                    type="file"
-                    ref={inputRef}
-                    accept="application/pdf"
-                    onChange={handleFileChange}
-                    className="hidden"
-                />
-                <button
-                    type="button"
-                    className="px-4 py-2 bg-blue-600 text-white rounded"
-                    onClick={() => inputRef.current?.click()}
-                >
-                    Seleccionar PDF
-                </button>
-                {fileName && <span className="text-sm text-gray-600">{fileName}</span>}
-            </div>
-        </div>
-    )
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="text-sm font-semibold">{label}</label>
+
+      <input
+        type="file"
+        accept="application/pdf"
+        onChange={handleChange}
+        className="border p-2 rounded"
+      />
+
+      {fileName && (
+        <p className="text-sm text-gray-600">📄 {fileName}</p>
+      )}
+    </div>
+  );
 }

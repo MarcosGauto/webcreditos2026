@@ -1,7 +1,7 @@
 // backend/routes/admin.routes.js
 import express from "express";
 import admin from "firebase-admin";
-import { authenticateToken, requireRole } from "../middlewares/auth.middleware.js";
+import { authenticateToken, requireRole } from "../middlewares/firebaseAuth.js";
 
 const router = express.Router();
 

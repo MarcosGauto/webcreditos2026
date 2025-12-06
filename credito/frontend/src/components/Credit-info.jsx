@@ -81,12 +81,39 @@ export function CreditInfo({ cuit }) {
         cliente.CreditoAsignado - (cliente.SaldoEnCuenta + cliente.ValoresEnCartera)
 
 const handleRedirect = (selectedTipo) => {
+  const payload = {
+    cuit,
+    tipo: selectedTipo,
+
+    // Datos principales
+    razonSocial: creditData?.results?.denominacion || "",
+    actividad: creditData?.results?.actividadPrincipal || "",
+    
+    // Todos los datos obtenidos
+    creditData,
+    bankData,
+    qualificationData,
+
+    // Datos de ubicación
+    ubicacion: {
+      direccion: bankData?.direccion || "",
+      web: bankData?.web || "",
+      sucursales: bankData?.sucursales || 0,
+      nombreSucursal: bankData?.nombreSucursal || ""
+    },
+
+    // Tiempo (opcional)
+    timestamp: Date.now()
+  };
+
+  localStorage.setItem(`draft-${cuit}`, JSON.stringify(payload));
+
   if (selectedTipo === "fisica") {
-    router.push(`/analysis/${cuit}/fisica`)
-  } else if (selectedTipo === "juridica") {
-    router.push(`/analysis/${cuit}/juridica`)
+    router.push(`/analysis/${cuit}/fisica`);
+  } else {
+    router.push(`/analysis/${cuit}/juridica`);
   }
-}
+};
 
 
 
@@ -161,7 +188,7 @@ const handleRedirect = (selectedTipo) => {
                 </CardContent>
             </Card>
 
-            <LocationInfo />
+            <LocationInfo cuit={cuit}/>
 
             {/* 👉 Selección de tipo */}
    {/* 👉 Selección de tipo */}

@@ -1,19 +1,26 @@
 // src/app/documentacion/page.js
 "use client"
 
+import { useEffect } from "react"
 import { useAuth } from "@/app/context/AuthContext"
 import { useRouter } from "next/navigation"
 import { CuitForm } from "@/components/Cuit-form"
+import { Declarations } from "@/components/Declarations"
 
 export default function DocumentacionPage() {
     const { user, loading } = useAuth()
     const router = useRouter()
 
+    useEffect(() => {
+        if (!loading && !user) {
+            router.push("/login")
+        }
+    }, [loading, user, router])
+
     if (loading) return <p>Cargando...</p>
-    if (!user) {
-        router.push("/login")
-        return null
-    }
+
+    // Mientras redirige, no renderizamos nada
+    if (!user) return null
 
     return (
         <main className="min-h-screen bg-gray-100 p-8">
@@ -23,6 +30,7 @@ export default function DocumentacionPage() {
 
             <div className="bg-white rounded-2xl shadow-md p-6 border border-gray-200">
                 <CuitForm />
+
             </div>
         </main>
     )

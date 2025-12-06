@@ -5,9 +5,11 @@ import { collection, getDocs } from "firebase/firestore"
 import { db } from "@/service/firebase"
 import { ExistingDataViewer } from "@/components/ExistingDataViewer"
 import { Button } from "@/components/ui/button"
+import { Declarations } from "@/components/Declarations"
+import Link from "next/link"
 
 export default function AnalysisPage({ params }) {
-    // ✅ en Next 15 params es una Promise, lo resolvemos con use()
+    // Next 15: params es una Promise → use()
     const { cuit } = use(params)
     const router = useRouter()
     const [data, setData] = useState(null)
@@ -48,36 +50,59 @@ export default function AnalysisPage({ params }) {
         (data?.balances?.length > 0)
 
     return (
-        <main className="min-h-screen p-6 bg-background">
+        <main className="min-h-screen p-6 bg-white text-black">
             <div className="max-w-6xl mx-auto space-y-8">
+
+                {/* TITULO */}
                 <div className="text-center space-y-2">
                     <h1 className="text-3xl font-bold tracking-tight">Análisis Crediticio</h1>
                     <p className="text-muted-foreground">CUIT: {cuit}</p>
                 </div>
 
-                {hasData ? (
-                    <ExistingDataViewer
-                        data={data}
-                        cuit={cuit}
-                        onExit={() => router.push("/")}
-                        onNext={() => router.push(`/analysis/${cuit}/credit-Info`)}
-                    />
-                ) : (
-                    <div className="space-y-4 text-center">
-                        <p className="text-lg text-red-600 font-semibold">
-                            Cliente no calificado
-                        </p>
+                {/* === CONTENEDOR DEL CUADRO === */}
+                <div className="space-y-4">
+                    <div className="pb-2">
 
-                        <div className="flex gap-4 justify-center">
-                            <Button variant="outline" onClick={() => router.push("/")}>
-                                Salir
-                            </Button>
-                            <Button onClick={() => router.push(`/analysis/${cuit}/credit-info`)}>
-                                Siguiente (Calificación)
-                            </Button>
-                        </div>
+                        {hasData ? (
+                            <ExistingDataViewer
+                                data={data}
+                                cuit={cuit}
+                                onExit={() => router.push("/")}
+                                onNext={() => router.push(`/analysis/${cuit}/credit-Info`)}
+                            />
+                        ) : (
+                            <div className="space-y-4 text-center">
+                                <p className="text-lg text-red-600 font-semibold">
+                                    Cliente no calificado
+                                </p>
+
+                                <div className="flex gap-4 justify-center">
+                                    <Button variant="outline" onClick={() => router.push("/")}>
+                                        Salir
+                                    </Button>
+                                    <Button onClick={() => router.push(`/analysis/${cuit}/credit-info`)}>
+                                        Siguiente (Calificación)
+                                    </Button>
+                                </div>
+
+                                <Declarations />
+                            </div>
+                        )}
+
                     </div>
-                )}
+
+                    {/* === BOTÓN EXACTAMENTE ABAJO DEL CUADRO === */}
+                    <div className="flex justify-center print:hidden">
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="rounded-full px-4 py-1 text-sm hover:bg-gray-200 text-gray-600"
+                        >
+                            <Link href="/documentation">← Atrás</Link>
+                        </Button>
+                    </div>
+                </div>
+
             </div>
         </main>
     )

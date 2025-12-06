@@ -1,13 +1,11 @@
 import express from "express";
 import cors from "cors";
 import "./firebase/admin.js";
+import apiRouter from "./routes/index.js";
+
 
 // ✅ Importar rutas
-import storageRoutes from "./routes/storage.routes.js";
-import balanceRoutes from "./routes/balance.routes.js";
-import documentRoutes from "./routes/document.routes.js";
-import usdRoutes from "./routes/usd.routes.js";
-import userRoutes from "./routes/user.routes.js";
+
 
 const app = express();
 
@@ -18,18 +16,11 @@ app.use(
   })
 );
 
+
+
 app.use(express.json());
-
-// ✅ Registrar rutas
-app.use("/storage", storageRoutes);
-app.use("/balance", balanceRoutes);
-app.use("/document", documentRoutes);
-app.use("/usd", usdRoutes);
-app.use("/api/users", userRoutes); // 👈 importante: API para AuthContext
-
-app.get("/", (req, res) => {
-  res.send("Servidor backend funcionando 🚀");
-});
+// TODAS las rutas pasan por /api
+app.use("/api", apiRouter);
 
 const PORT = 5000;
 app.listen(PORT, () =>

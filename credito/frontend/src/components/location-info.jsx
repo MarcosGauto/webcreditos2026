@@ -5,24 +5,29 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Globe, Building } from "lucide-react";
 import Image from "next/image";
 
-export function LocationInfo() {
+export function LocationInfo({cuit }) {
     const [address, setAddress] = useState("");
     const [mapUrl, setMapUrl] = useState("");
     const [web, setWeb] = useState("www.empresa.com");
     const [sucursales, setSucursales] = useState("0");
     const [loading, setLoading] = useState(false);
 
-    const handleSearch = async () => {
-        setLoading(true);
-        try {
-            const encodedAddress = encodeURIComponent(address);
-            setMapUrl(`https://maps.googleapis.com/maps/api/staticmap?center=${encodedAddress}&zoom=15&size=400x200&key=YOUR_API_KEY`);
-        } catch (error) {
-            console.error("Error fetching map:", error);
-        } finally {
-            setLoading(false);
-        }
+
+    const saveDraftField = (field, value) => {
+        const key = `draft-${cuit}`;
+        const draft = JSON.parse(localStorage.getItem(key) || "{}");
+
+        const updated = {
+            ...draft,
+            ubicacion: {
+                ...draft.ubicacion,
+                [field]: value
+            }
+        };
+
+        localStorage.setItem(key, JSON.stringify(updated));
     };
+
 
     return (
         <Card>
@@ -62,25 +67,33 @@ export function LocationInfo() {
                     {/* Dirección */}
                     <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-muted-foreground" />
-                        <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Casa Central" />
+                        <Input
+                            type="text"
+                            className="..."
+                            placeholder="Ingrese la dirección"
+                            onChange={(e) => saveDraftField("direccion", e.target.value)}
+                        />
                     </div>
 
                     {/* Web */}
                     <div className="flex items-center gap-2">
                         <Globe className="h-4 w-4 text-muted-foreground" />
-                        <Input value={web} onChange={(e) => setWeb(e.target.value)} placeholder="Ingrese la web" />
-                    </div>
+                        <Input
+                            type="text"
+                            className="..."
+                            placeholder="www.empresa.com"
+                            onChange={(e) => saveDraftField("web", e.target.value)}
+                        />                    </div>
 
                     {/* Sucursales */}
                     <div className="flex items-center gap-2"><a>Sucursales</a>
                         <Building className="h-4 w-4 text-muted-foreground" />
                         <Input
                             type="number"
-                            value={sucursales}
-                            onChange={(e) => setSucursales(e.target.value)}
-                            className="w-16"
+                            className="..."
+                            onChange={(e) => saveDraftField("sucursales", e.target.value)}
                         />
-                        
+
                     </div>
                 </div>
             </CardContent>
